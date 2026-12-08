@@ -1,0 +1,1586 @@
+/* ==========================================================================
+   CAFÉ DE PICCOLO, SECTOR 9, CHANDIGARH
+   Master Shared Stylesheet (HTML5 & CSS3 Only — Zero JavaScript)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. CSS CUSTOM PROPERTIES (COLOUR SYSTEM, TYPOGRAPHY & DESIGN TOKENS)
+   -------------------------------------------------------------------------- */
+:root {
+  /* Primary Palette */
+  --color-forest: #17372D;
+  --color-forest-deep: #112A22;
+  --color-charcoal: #1E211C;
+  --color-ivory: #F7F1E7;
+
+  /* Secondary Palette */
+  --color-beige: #E9DCC8;
+  --color-sage: #A7AD91;
+  --color-warm-grey: #77756E;
+  --color-white: #FFFFFF;
+
+  /* Accent Palette */
+  --color-gold: #BE9A5B;
+  --color-gold-soft: rgba(190, 154, 91, 0.25);
+  --color-terracotta: #B87561;
+  --color-terracotta-dark: #9D5D4B;
+
+  /* Typography Families */
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Manrope', system-ui, -apple-system, sans-serif;
+  --font-ui: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-italic: 'Lora', Georgia, serif;
+
+  /* Layout & Spacing */
+  --container-max: 1200px;
+  --section-pad: 4.5rem;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+
+  /* Borders & Restrained Shadows */
+  --border-subtle: 1px solid rgba(30, 33, 28, 0.12);
+  --border-gold: 1px solid rgba(190, 154, 91, 0.45);
+  --border-ivory: 1px solid rgba(247, 241, 231, 0.18);
+  --shadow-soft: 0 8px 24px rgba(23, 55, 45, 0.08);
+  --shadow-hover: 0 14px 32px rgba(23, 55, 45, 0.14);
+
+  /* Transitions */
+  --transition: 0.28s ease;
+}
+
+/* --------------------------------------------------------------------------
+   2. RESET & BASE ACCESSIBILITY STYLES
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  background-color: var(--color-ivory);
+  color: var(--color-charcoal);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.7;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color var(--transition), background-color var(--transition), border-color var(--transition), transform var(--transition);
+}
+
+a:focus-visible,
+button:focus-visible,
+label:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+/* Skip to main content link for keyboard accessibility */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  background-color: var(--color-forest);
+  color: var(--color-ivory);
+  padding: 0.65rem 1.25rem;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-ui);
+  font-size: 0.875rem;
+  z-index: 2000;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* --------------------------------------------------------------------------
+   3. TYPOGRAPHY & EDITORIAL HELPERS
+   -------------------------------------------------------------------------- */
+h1,
+h2,
+h3,
+.serif-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.16;
+  color: var(--color-charcoal);
+}
+
+h1 {
+  font-size: clamp(2.45rem, 4.5vw, 3.85rem);
+  letter-spacing: 0.02em;
+}
+
+h2 {
+  font-size: clamp(1.9rem, 3.2vw, 2.75rem);
+}
+
+h3 {
+  font-size: clamp(1.3rem, 2vw, 1.65rem);
+}
+
+p {
+  color: var(--color-charcoal);
+}
+
+.lead-text {
+  font-size: 1.08rem;
+  line-height: 1.75;
+  color: var(--color-warm-grey);
+}
+
+.editorial-quote {
+  font-family: var(--font-italic);
+  font-style: italic;
+  font-size: 1.15rem;
+  line-height: 1.7;
+  color: var(--color-forest);
+}
+
+/* Uppercase micro-heading with flanking gold rules */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  font-family: var(--font-ui);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  margin-bottom: 0.75rem;
+}
+
+.eyebrow::before,
+.eyebrow::after {
+  content: "";
+  display: inline-block;
+  width: 28px;
+  height: 1px;
+  background-color: var(--color-gold);
+  opacity: 0.75;
+}
+
+.eyebrow--left::before {
+  display: none;
+}
+
+/* Layout Containers & Section Surfaces */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+.section {
+  padding-block: var(--section-pad);
+}
+
+.section--beige {
+  background-color: var(--color-beige);
+}
+
+.section--forest {
+  background-color: var(--color-forest);
+  color: var(--color-ivory);
+}
+
+.section--forest h2,
+.section--forest h3,
+.section--forest p {
+  color: var(--color-ivory);
+}
+
+.section--forest .lead-text {
+  color: rgba(247, 241, 231, 0.82);
+}
+
+.section-header {
+  max-width: 680px;
+  margin-bottom: 2.75rem;
+}
+
+.section-header--center {
+  text-align: center;
+  margin-inline: auto;
+}
+
+.gold-divider {
+  width: 72px;
+  height: 2px;
+  background-color: var(--color-gold);
+  margin-block: 1.1rem;
+}
+
+.section-header--center .gold-divider {
+  margin-inline: auto;
+}
+
+.text-muted {
+  color: var(--color-warm-grey);
+}
+
+.source-note {
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  color: var(--color-warm-grey);
+  margin-top: 1.25rem;
+}
+
+.section--forest .source-note {
+  color: rgba(247, 241, 231, 0.72);
+}
+
+/* --------------------------------------------------------------------------
+   4. BUTTONS & INTERACTIVE LINKS
+   -------------------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.82rem 1.65rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+.btn--primary {
+  background-color: var(--color-terracotta);
+  color: var(--color-white);
+  border-color: var(--color-terracotta);
+}
+
+.btn--primary:hover {
+  background-color: var(--color-terracotta-dark);
+  border-color: var(--color-terracotta-dark);
+  transform: translateY(-2px);
+}
+
+.btn--ivory {
+  background-color: var(--color-ivory);
+  color: var(--color-forest);
+  border-color: var(--color-ivory);
+}
+
+.btn--ivory:hover {
+  background-color: var(--color-beige);
+  transform: translateY(-2px);
+}
+
+.btn--forest {
+  background-color: var(--color-forest);
+  color: var(--color-ivory);
+  border-color: var(--color-forest);
+}
+
+.btn--forest:hover {
+  background-color: var(--color-forest-deep);
+  transform: translateY(-2px);
+}
+
+.btn--outline-ivory {
+  background-color: rgba(23, 55, 45, 0.35);
+  color: var(--color-ivory);
+  border-color: rgba(247, 241, 231, 0.65);
+}
+
+.btn--outline-ivory:hover {
+  background-color: var(--color-ivory);
+  color: var(--color-forest);
+}
+
+.btn--outline-dark {
+  background-color: transparent;
+  color: var(--color-forest);
+  border-color: var(--color-forest);
+}
+
+.btn--outline-dark:hover {
+  background-color: var(--color-forest);
+  color: var(--color-ivory);
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-ui);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--color-terracotta);
+}
+
+.text-link:hover {
+  color: var(--color-forest);
+  gap: 0.55rem;
+}
+
+.section--forest .text-link {
+  color: var(--color-gold);
+}
+
+.section--forest .text-link:hover {
+  color: var(--color-ivory);
+}
+
+/* --------------------------------------------------------------------------
+   5. MASTER STICKY NAVIGATION BAR (PURE CSS MOBILE DRAWER)
+   -------------------------------------------------------------------------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background-color: var(--color-forest);
+  border-bottom: 1px solid rgba(190, 154, 91, 0.28);
+  box-shadow: 0 4px 18px rgba(17, 42, 34, 0.16);
+}
+
+.nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 76px;
+  gap: 1.5rem;
+}
+
+.brand-wordmark {
+  display: flex;
+  flex-direction: column;
+  color: var(--color-ivory);
+}
+
+.brand-wordmark__name {
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  line-height: 1.05;
+  color: var(--color-ivory);
+}
+
+.brand-wordmark__sub {
+  font-family: var(--font-ui);
+  font-size: 0.66rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  margin-top: 2px;
+}
+
+.nav-toggle {
+  display: none;
+}
+
+.nav-toggle-label {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 42px;
+  height: 42px;
+  padding: 8px;
+  border: 1px solid rgba(247, 241, 231, 0.3);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.nav-toggle-label span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background-color: var(--color-ivory);
+  transition: transform var(--transition), opacity var(--transition);
+}
+
+.nav-menu {
+  display: flex;
+  align-items: center;
+  gap: 1.6rem;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1.45rem;
+}
+
+.nav-link {
+  position: relative;
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--color-ivory);
+  padding-block: 0.4rem;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--color-gold);
+  transition: width var(--transition);
+}
+
+.nav-link:hover,
+.nav-link.is-active {
+  color: var(--color-gold);
+}
+
+.nav-link:hover::after,
+.nav-link.is-active::after {
+  width: 100%;
+}
+
+.nav-cta {
+  padding: 0.56rem 1.25rem;
+  background-color: var(--color-ivory);
+  color: var(--color-forest);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-ui);
+  font-size: 0.86rem;
+  font-weight: 600;
+  border: 1px solid var(--color-gold);
+  white-space: nowrap;
+}
+
+.nav-cta:hover {
+  background-color: var(--color-gold);
+  color: var(--color-charcoal);
+}
+
+/* --------------------------------------------------------------------------
+   6. HERO & EDITORIAL PAGE HEADERS
+   -------------------------------------------------------------------------- */
+.hero {
+  position: relative;
+  min-height: 580px;
+  display: flex;
+  align-items: center;
+  background-color: var(--color-forest-deep);
+  background-image:
+    linear-gradient(
+      95deg,
+      rgba(17, 42, 34, 0.92) 0%,
+      rgba(23, 55, 45, 0.78) 46%,
+      rgba(30, 33, 28, 0.42) 100%
+    ),
+    url("../images/cafe-exterior.jpg");
+  background-size: cover;
+  background-position: center 30%;
+  color: var(--color-ivory);
+  padding-block: 4.5rem;
+}
+
+.hero__content {
+  max-width: 600px;
+  position: relative;
+  z-index: 2;
+}
+
+.hero__badge {
+  display: inline-block;
+  font-family: var(--font-ui);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  border: 1px solid rgba(190, 154, 91, 0.5);
+  background-color: rgba(17, 42, 34, 0.65);
+  padding: 0.38rem 0.9rem;
+  border-radius: var(--radius-pill);
+  margin-bottom: 1.25rem;
+}
+
+.hero__title {
+  color: var(--color-ivory);
+  font-size: clamp(2.8rem, 5.5vw, 4.4rem);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.65rem;
+}
+
+.hero__tagline {
+  font-family: var(--font-italic);
+  font-style: italic;
+  font-size: clamp(1.2rem, 2.2vw, 1.55rem);
+  color: var(--color-gold);
+  margin-bottom: 1.25rem;
+}
+
+.hero__description {
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: rgba(247, 241, 231, 0.92);
+  margin-bottom: 2rem;
+  max-width: 52ch;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+}
+
+/* Inner Page Banner Header */
+.page-hero {
+  background-color: var(--color-forest);
+  color: var(--color-ivory);
+  padding-block: 3.75rem 3.25rem;
+  border-bottom: 2px solid var(--color-gold);
+}
+
+.page-hero__inner {
+  max-width: 780px;
+}
+
+.page-hero h1 {
+  color: var(--color-ivory);
+  margin-bottom: 0.75rem;
+}
+
+.page-hero .editorial-quote {
+  color: var(--color-gold);
+  margin-bottom: 0.85rem;
+}
+
+.page-hero p {
+  color: rgba(247, 241, 231, 0.86);
+  max-width: 64ch;
+}
+
+/* --------------------------------------------------------------------------
+   7. CARD GRIDS & COMPLETE CARD DESIGN SYSTEM
+   -------------------------------------------------------------------------- */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.75rem;
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+/* A. Quick Information Cards */
+.info-strip {
+  margin-top: -2.25rem;
+  position: relative;
+  z-index: 5;
+  padding-bottom: 2rem;
+}
+
+.info-card {
+  background-color: var(--color-white);
+  border: var(--border-subtle);
+  border-top: 3px solid var(--color-gold);
+  border-radius: var(--radius-md);
+  padding: 1.5rem 1.35rem;
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.info-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+
+.info-card__icon {
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background-color: var(--color-ivory);
+  border: var(--border-gold);
+  display: grid;
+  place-items: center;
+  color: var(--color-forest);
+}
+
+.info-card__value {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--color-forest);
+  margin-bottom: 0.25rem;
+}
+
+.info-card__label {
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-warm-grey);
+}
+
+/* Split Editorial Showcase (Home About & About Page) */
+.editorial-split {
+  display: grid;
+  grid-template-columns: 1.02fr 1fr;
+  gap: 3.25rem;
+  align-items: center;
+}
+
+.editorial-split--reverse .editorial-split__media {
+  order: 2;
+}
+
+.editorial-split__media {
+  position: relative;
+}
+
+.framed-photo {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid rgba(190, 154, 91, 0.35);
+  box-shadow: var(--shadow-soft);
+  background-color: var(--color-beige);
+}
+
+.framed-photo img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.framed-photo--tall img {
+  aspect-ratio: 4 / 4.6;
+}
+
+.framed-photo:hover img {
+  transform: scale(1.03);
+}
+
+.mini-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-block: 1.75rem;
+  padding-top: 1.5rem;
+  border-top: var(--border-subtle);
+}
+
+.mini-pillar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.mini-pillar__title {
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-forest);
+}
+
+.mini-pillar__desc {
+  font-size: 0.82rem;
+  color: var(--color-warm-grey);
+  line-height: 1.45;
+}
+
+/* B & G. Featured Food Cards & Menu Category Cards */
+.feature-card {
+  background-color: var(--color-white);
+  border: var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.feature-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-hover);
+}
+
+.feature-card__media {
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background-color: var(--color-beige);
+}
+
+.feature-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s ease;
+}
+
+.feature-card:hover .feature-card__media img {
+  transform: scale(1.05);
+}
+
+.feature-card__body {
+  padding: 1.35rem 1.3rem 1.45rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.card-tag {
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-terracotta);
+  margin-bottom: 0.35rem;
+}
+
+.feature-card__title {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 600;
+  color: var(--color-charcoal);
+  margin-bottom: 0.45rem;
+}
+
+.feature-card__desc {
+  font-size: 0.92rem;
+  color: var(--color-warm-grey);
+  line-height: 1.55;
+  margin-bottom: 1rem;
+  flex-grow: 1;
+}
+
+.feature-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0.85rem;
+  border-top: var(--border-subtle);
+}
+
+.price-pill {
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-forest);
+}
+
+/* Category Cards inside Forest Green Showcase */
+.category-card {
+  background-color: var(--color-ivory);
+  color: var(--color-charcoal);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid rgba(190, 154, 91, 0.4);
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.category-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.25);
+}
+
+.category-card__media {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+
+.category-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s ease;
+}
+
+.category-card:hover .category-card__media img {
+  transform: scale(1.05);
+}
+
+.category-card__body {
+  padding: 1.3rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.category-card__body h3 {
+  color: var(--color-forest);
+  font-size: 1.38rem;
+  margin-bottom: 0.45rem;
+}
+
+.category-card__body p {
+  color: var(--color-warm-grey);
+  font-size: 0.9rem;
+  line-height: 1.55;
+  margin-bottom: 1rem;
+  flex-grow: 1;
+}
+
+.category-card__body .text-link {
+  color: var(--color-terracotta);
+}
+
+/* D. Experience Cards (Beige & White variations) */
+.exp-card {
+  background-color: var(--color-beige);
+  border: 1px solid rgba(190, 154, 91, 0.35);
+  border-radius: var(--radius-md);
+  padding: 1.65rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  transition: transform var(--transition), background-color var(--transition);
+}
+
+.exp-card:hover {
+  transform: translateY(-3px);
+  background-color: var(--color-white);
+}
+
+.exp-card__icon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-forest);
+  color: var(--color-gold);
+  display: grid;
+  place-items: center;
+  margin-bottom: 0.25rem;
+}
+
+.exp-card h3 {
+  font-size: 1.38rem;
+  color: var(--color-forest);
+}
+
+.exp-card p {
+  font-size: 0.93rem;
+  color: var(--color-charcoal);
+  line-height: 1.65;
+}
+
+/* Photo-backed Experience Cards on Experience Page */
+.exp-photo-card {
+  background-color: var(--color-white);
+  border: var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+}
+
+.exp-photo-card__img {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+
+.exp-photo-card__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.exp-photo-card__content {
+  padding: 1.5rem;
+  flex-grow: 1;
+}
+
+.exp-photo-card__content h3 {
+  color: var(--color-forest);
+  margin-bottom: 0.5rem;
+}
+
+.exp-photo-card__content p {
+  font-size: 0.94rem;
+  color: var(--color-warm-grey);
+}
+
+/* --------------------------------------------------------------------------
+   8. HOME GALLERY PREVIEW & MASONRY GALLERY PAGE
+   -------------------------------------------------------------------------- */
+.gallery-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.gallery-preview-item {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  aspect-ratio: 3 / 4;
+  border: 1px solid rgba(30, 33, 28, 0.12);
+  box-shadow: var(--shadow-soft);
+}
+
+.gallery-preview-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s ease;
+}
+
+.gallery-preview-item:hover img {
+  transform: scale(1.06);
+}
+
+/* Asymmetrical Masonry Gallery Sections */
+.gallery-jump-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-bottom: 2.5rem;
+}
+
+.pill-nav-link {
+  padding: 0.5rem 1.15rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(23, 55, 45, 0.25);
+  background-color: var(--color-white);
+  font-family: var(--font-ui);
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--color-forest);
+}
+
+.pill-nav-link:hover {
+  background-color: var(--color-forest);
+  color: var(--color-ivory);
+  border-color: var(--color-forest);
+}
+
+.masonry-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-auto-rows: 220px;
+  gap: 1.15rem;
+}
+
+.gallery-card {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: var(--border-subtle);
+  background-color: var(--color-beige);
+  box-shadow: var(--shadow-soft);
+  grid-column: span 4;
+  grid-row: span 1;
+}
+
+.gallery-card--tall {
+  grid-row: span 2;
+}
+
+.gallery-card--wide {
+  grid-column: span 6;
+}
+
+.gallery-card--feature {
+  grid-column: span 6;
+  grid-row: span 2;
+}
+
+.gallery-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.gallery-card:hover img {
+  transform: scale(1.04);
+}
+
+.gallery-card__caption {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  padding: 1.5rem 1rem 0.85rem;
+  background: linear-gradient(to top, rgba(17, 42, 34, 0.88), rgba(17, 42, 34, 0));
+  color: var(--color-ivory);
+  font-family: var(--font-ui);
+  font-size: 0.84rem;
+  letter-spacing: 0.02em;
+}
+
+/* --------------------------------------------------------------------------
+   9. COMPLETE MENU PAGE (ANCHOR BAR & EDITORIAL MENU LEDGER)
+   -------------------------------------------------------------------------- */
+.menu-anchor-wrap {
+  background-color: var(--color-beige);
+  border-bottom: 1px solid rgba(190, 154, 91, 0.45);
+  padding-block: 1rem;
+  position: sticky;
+  top: 76px;
+  z-index: 900;
+}
+
+.menu-anchor-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.menu-anchor-list a {
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 0.36rem 0.8rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-ivory);
+  color: var(--color-forest);
+  border: 1px solid rgba(23, 55, 45, 0.18);
+  white-space: nowrap;
+}
+
+.menu-anchor-list a:hover {
+  background-color: var(--color-forest);
+  color: var(--color-ivory);
+}
+
+.menu-board-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.25rem;
+  align-items: start;
+}
+
+.menu-category-block {
+  background-color: var(--color-white);
+  border: var(--border-subtle);
+  border-top: 3px solid var(--color-forest);
+  border-radius: var(--radius-md);
+  padding: 1.75rem 1.65rem;
+  box-shadow: var(--shadow-soft);
+  scroll-margin-top: 170px;
+}
+
+.menu-category-block--beige {
+  background-color: var(--color-beige);
+  border-top-color: var(--color-terracotta);
+}
+
+.menu-category-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.85rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid rgba(190, 154, 91, 0.55);
+}
+
+.menu-category-head h3 {
+  font-size: 1.6rem;
+  color: var(--color-forest);
+  letter-spacing: 0.02em;
+}
+
+.menu-category-head__sub {
+  font-family: var(--font-italic);
+  font-style: italic;
+  font-size: 0.88rem;
+  color: var(--color-warm-grey);
+}
+
+.menu-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.menu-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1.25rem;
+  padding-block: 0.72rem;
+  border-bottom: 1px dashed rgba(30, 33, 28, 0.16);
+}
+
+.menu-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.menu-item__info {
+  flex: 1;
+}
+
+.menu-item__name {
+  font-family: var(--font-ui);
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--color-charcoal);
+}
+
+.menu-item__variant {
+  font-weight: 400;
+  font-size: 0.84rem;
+  color: var(--color-warm-grey);
+  margin-left: 0.25rem;
+}
+
+.menu-item__desc {
+  font-size: 0.84rem;
+  color: var(--color-warm-grey);
+  line-height: 1.5;
+  margin-top: 0.18rem;
+}
+
+.menu-item__price {
+  font-family: var(--font-ui);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-forest);
+  white-space: nowrap;
+  text-align: right;
+}
+
+.menu-addon-note {
+  margin-top: 0.85rem;
+  padding: 0.65rem 0.9rem;
+  background-color: var(--color-ivory);
+  border-left: 3px solid var(--color-gold);
+  font-family: var(--font-ui);
+  font-size: 0.83rem;
+  color: var(--color-charcoal);
+}
+
+.menu-notes-box {
+  background-color: var(--color-forest);
+  color: var(--color-ivory);
+  border-radius: var(--radius-md);
+  padding: 2rem;
+  border: 1px solid var(--color-gold);
+  margin-top: 2.5rem;
+}
+
+.menu-notes-box h3 {
+  color: var(--color-gold);
+  margin-bottom: 0.85rem;
+}
+
+.menu-notes-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem 1.5rem;
+  font-family: var(--font-ui);
+  font-size: 0.88rem;
+  color: rgba(247, 241, 231, 0.9);
+  margin-bottom: 1.15rem;
+}
+
+.menu-disclaimer {
+  padding-top: 1rem;
+  border-top: 1px solid rgba(247, 241, 231, 0.2);
+  font-family: var(--font-italic);
+  font-style: italic;
+  font-size: 0.94rem;
+  color: var(--color-gold);
+}
+
+/* --------------------------------------------------------------------------
+   10. LOCATION PREVIEW, CONTACT CARDS & EMBEDDED MAP
+   -------------------------------------------------------------------------- */
+.location-panel {
+  background-color: var(--color-forest);
+  color: var(--color-ivory);
+  border-radius: var(--radius-lg);
+  padding: 2.75rem;
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 2.5rem;
+  align-items: center;
+  border: 1px solid rgba(190, 154, 91, 0.4);
+}
+
+.location-panel h2,
+.location-panel h3,
+.location-panel p {
+  color: var(--color-ivory);
+}
+
+.location-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+  margin-block: 1.5rem;
+}
+
+.location-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  font-size: 0.96rem;
+  color: rgba(247, 241, 231, 0.9);
+}
+
+.location-row svg {
+  flex-shrink: 0;
+  margin-top: 3px;
+  color: var(--color-gold);
+}
+
+.map-frame-wrap {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 2px solid rgba(190, 154, 91, 0.45);
+  background-color: var(--color-beige);
+}
+
+/* Contact Page 5-Card Layout */
+.contact-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.contact-card {
+  background-color: var(--color-white);
+  border: var(--border-subtle);
+  border-top: 3px solid var(--color-forest);
+  border-radius: var(--radius-md);
+  padding: 1.65rem;
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.contact-card--wide {
+  grid-column: span 1;
+}
+
+.contact-card__icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background-color: var(--color-ivory);
+  border: var(--border-gold);
+  display: grid;
+  place-items: center;
+  color: var(--color-forest);
+}
+
+.contact-card h3 {
+  color: var(--color-forest);
+  font-size: 1.4rem;
+}
+
+.contact-card p {
+  font-size: 0.94rem;
+  color: var(--color-warm-grey);
+}
+
+.contact-card__action {
+  margin-top: auto;
+  padding-top: 0.85rem;
+}
+
+/* Experience Page: Appreciate Checklist & Platform Badges */
+.appreciate-box {
+  background-color: var(--color-white);
+  border: var(--border-subtle);
+  border-left: 4px solid var(--color-gold);
+  border-radius: var(--radius-md);
+  padding: 2.25rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.appreciate-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem 2rem;
+  margin-block: 1.5rem 2rem;
+}
+
+.appreciate-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.appreciate-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--color-terracotta);
+  margin-top: 0.5rem;
+  flex-shrink: 0;
+}
+
+.directory-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+/* --------------------------------------------------------------------------
+   11. COMMON FOOTER
+   -------------------------------------------------------------------------- */
+.site-footer {
+  background-color: var(--color-forest-deep);
+  color: var(--color-ivory);
+  border-top: 2px solid var(--color-gold);
+  padding-top: 3.75rem;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 0.9fr 1.25fr 1fr;
+  gap: 2.25rem;
+  padding-bottom: 2.75rem;
+}
+
+.footer-brand h3 {
+  color: var(--color-ivory);
+  font-size: 1.75rem;
+  margin-bottom: 0.45rem;
+}
+
+.footer-brand .editorial-quote {
+  color: var(--color-gold);
+  font-size: 1rem;
+  margin-bottom: 0.85rem;
+}
+
+.footer-brand p {
+  color: rgba(247, 241, 231, 0.78);
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+
+.footer-col h4 {
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  margin-bottom: 1rem;
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.footer-links a {
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+  color: rgba(247, 241, 231, 0.84);
+}
+
+.footer-links a:hover {
+  color: var(--color-gold);
+  padding-left: 4px;
+}
+
+.footer-text {
+  font-size: 0.9rem;
+  color: rgba(247, 241, 231, 0.84);
+  line-height: 1.65;
+  margin-bottom: 0.65rem;
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(247, 241, 231, 0.14);
+  padding-block: 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  color: rgba(247, 241, 231, 0.66);
+}
+
+/* --------------------------------------------------------------------------
+   12. RESPONSIVE MEDIA QUERIES (LAPTOP, TABLET & MOBILE — CSS ONLY)
+   -------------------------------------------------------------------------- */
+@media (max-width: 1080px) {
+  .grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .gallery-preview-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .masonry-grid {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+
+  .gallery-card--wide,
+  .gallery-card--feature {
+    grid-column: span 4;
+  }
+}
+
+@media (max-width: 900px) {
+  :root {
+    --section-pad: 3.5rem;
+  }
+
+  /* Pure CSS Hamburger Menu Drawer */
+  .nav-toggle-label {
+    display: flex;
+  }
+
+  .nav-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background-color: var(--color-forest-deep);
+    border-bottom: 2px solid var(--color-gold);
+    flex-direction: column;
+    align-items: stretch;
+    padding: 1.25rem 1.5rem 1.75rem;
+    gap: 1rem;
+    display: none;
+  }
+
+  .nav-toggle:checked ~ .nav-menu {
+    display: flex;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .nav-cta {
+    text-align: center;
+  }
+
+  .editorial-split,
+  .location-panel,
+  .menu-board-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .editorial-split--reverse .editorial-split__media {
+    order: 0;
+  }
+
+  .grid-3,
+  .contact-cards-grid,
+  .menu-notes-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .menu-anchor-wrap {
+    position: static;
+  }
+
+  .appreciate-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero {
+    min-height: 490px;
+    padding-block: 3.5rem;
+  }
+
+  .info-strip {
+    margin-top: 1.5rem;
+  }
+
+  .grid-2,
+  .grid-3,
+  .grid-4,
+  .contact-cards-grid,
+  .footer-grid,
+  .menu-notes-grid,
+  .mini-pillars {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery-preview-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .masonry-grid {
+    grid-template-columns: 1fr;
+    grid-auto-rows: 260px;
+  }
+
+  .gallery-card,
+  .gallery-card--tall,
+  .gallery-card--wide,
+  .gallery-card--feature {
+    grid-column: span 1;
+    grid-row: span 1;
+  }
+
+  .location-panel {
+    padding: 1.75rem 1.35rem;
+  }
+
+  .menu-item {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .menu-item__price {
+    text-align: left;
+  }
+}
